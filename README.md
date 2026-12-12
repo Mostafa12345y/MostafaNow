@@ -10,4 +10,4 @@
 
 Project can contain and rely on closed source, proprietary software, SalsaNOW is fully open source.
 
-Pull requests are disabled at the moment.
+You use SalsaNOW at your own risk and any bans are not my responsibility to take care of.
