@@ -1,36 +1,28 @@
 name: Build MostafaNow
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ "master" ]
-
-jobs:
-  build:
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Build Project
-        run: |
-          dotnet restore SalsaNOW.sln
-          dotnet build SalsaNOW.sln -c Release
-
-      - name: Run publish.bat if present
-        shell: cmd
-        run: |
-          if exist publish.bat call publish.bat
-
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MostafaNow-Windows
-          path: SalsaNOW/bin/Release
-          if-no-files-found: warn
+​on:
+workflow_dispatch:
+push:
+branches: [ "master" ]
+​jobs:
+build:
+runs-on: windows-latest
+​steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+​- name: Setup NuGet
+uses: NuGet/setup-nuget@v2
+​- name: Restore NuGet packages and Build
+shell: cmd
+run: |
+nuget restore SalsaNOW.sln -PackagesDirectory packages
+msbuild SalsaNOW.sln /p:Configuration=Release /p:Platform="Any CPU" /m
+​- name: Run publish.bat if present
+shell: cmd
+run: |
+if exist publish.bat call publish.bat
+​- name: Upload Build Artifact
+uses: actions/upload-artifact@v4
+with:
+name: MostafaNow-Windows
+path: SalsaNOW/bin/Release
+if-no-files-found: warn
