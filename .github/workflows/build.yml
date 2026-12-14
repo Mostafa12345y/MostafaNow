@@ -1,0 +1,30 @@
+name: Build MostafaNow
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore and Publish
+        run: |
+          dotnet restore SalsaNOW.sln
+          dotnet publish SalsaNOW.sln -c Release -r win-x64 --self-contained true -o ./publish_out
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MostafaNow-Windows
+          path: ./publish_out
