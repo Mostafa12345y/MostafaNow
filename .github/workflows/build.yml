@@ -18,13 +18,19 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore and Publish
+      - name: Build Project
         run: |
           dotnet restore SalsaNOW.sln
-          dotnet publish SalsaNOW.sln -c Release -r win-x64 --self-contained true -o ./publish_out
+          dotnet build SalsaNOW.sln -c Release
+
+      - name: Run publish.bat if present
+        shell: cmd
+        run: |
+          if exist publish.bat call publish.bat
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: MostafaNow-Windows
-          path: ./publish_out
+          path: SalsaNOW/bin/Release
+          if-no-files-found: warn
